@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard Pro - Multi-Threat Analysis Platform</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="cyber-grid"></div>
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <div class="shield-icon">
+                <i class="fas fa-shield-halved"></i>
+                <div class="shield-glow"></div>
+                <div class="shield-pulse"></div>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="gradient-text">PhishGuard</span>
+                <span class="pro-badge">PRO</span>
+            </h1>
+            <p class="hero-subtitle">Multi-Threat Analysis Platform</p>
+            <p class="hero-description">Advanced AI-powered security analysis for URLs, Files & Mobile Apps</p>
+            
+            <!-- Stats Counter -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <i class="fas fa-link"></i>
+                    <span id="urlCount">0</span>
+                    <label>URLs Scanned</label>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-file-shield"></i>
+                    <span id="fileCount">0</span>
+                    <label>Files Analyzed</label>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-mobile-screen"></i>
+                    <span id="apkCount">0</span>
+                    <label>APKs Checked</label>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="analysis-tabs">
+            <button class="tab-btn active" data-tab="url">
+                <i class="fas fa-link"></i>
+                <span>URL Scanner</span>
+            </button>
+            <button class="tab-btn" data-tab="malware">
+                <i class="fas fa-virus"></i>
+                <span>Malware Detector</span>
+            </button>
+            <button class="tab-btn" data-tab="apk">
+                <i class="fab fa-android"></i>
+                <span>APK Analyzer</span>
+            </button>
+        </div>
+
+        <!-- URL Analysis Tab -->
+        <section id="url-tab" class="analysis-section active">
+            <div class="section-header">
+                <h2><i class="fas fa-globe"></i> URL Phishing Detection</h2>
+                <p>Analyze website URLs for phishing attempts and malicious redirects</p>
+            </div>
+            
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <i class="fas fa-link input-icon"></i>
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        class="analysis-input" 
+                        placeholder="Enter website URL to analyze... (e.g., https://example.com)"
+                        autocomplete="off"
+                    >
+                </div>
+                <button id="analyzeUrlBtn" class="analyze-btn">
+                    <span class="btn-text">Scan URL</span>
+                    <i class="fas fa-arrow-right btn-icon"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Malware Analysis Tab -->
+        <section id="malware-tab" class="analysis-section">
+            <div class="section-header">
+                <h2><i class="fas fa-file-shield"></i> Malware File Analysis</h2>
+                <p>Upload files to detect malicious code, trojans, and suspicious patterns</p>
+            </div>
+            
+            <div class="upload-container">
+                <div class="upload-area" id="malwareUploadArea">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h3>Drop file here or click to upload</h3>
+                    <p>Supports: .exe, .dll, .zip, .js, .vbs, .bat, and more</p>
+                    <p class="file-limit">Max size: 50MB</p>
+                    <input type="file" id="malwareFileInput" accept="*/*" hidden>
+                </div>
+                <div class="file-preview" id="malwareFilePreview" style="display: none;">
+                    <i class="fas fa-file-code"></i>
+                    <div class="file-info">
+                        <span class="file-name" id="malwareFileName">No file selected</span>
+                        <span class="file-size" id="malwareFileSize">0 KB</span>
+                    </div>
+                    <button class="remove-file-btn" id="removeMalwareFile">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <button id="analyzeMalwareBtn" class="analyze-btn" style="display: none;">
+                    <span class="btn-text">Analyze File</span>
+                    <i class="fas fa-virus-slash btn-icon"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- APK Analysis Tab -->
+        <section id="apk-tab" class="analysis-section">
+            <div class="section-header">
+                <h2><i class="fab fa-android"></i> APK Security Scanner</h2>
+                <p>Analyze Android applications for malicious permissions and suspicious behavior</p>
+            </div>
+            
+            <div class="upload-container">
+                <div class="upload-area" id="apkUploadArea">
+                    <i class="fab fa-android upload-icon"></i>
+                    <h3>Drop APK file here or click to upload</h3>
+                    <p>Android Package Files (.apk)</p>
+                    <p class="file-limit">Max size: 50MB</p>
+                    <input type="file" id="apkFileInput" accept=".apk" hidden>
+                </div>
+                <div class="file-preview" id="apkFilePreview" style="display: none;">
+                    <i class="fab fa-android"></i>
+                    <div class="file-info">
+                        <span class="file-name" id="apkFileName">No file selected</span>
+                        <span class="file-size" id="apkFileSize">0 KB</span>
+                    </div>
+                    <button class="remove-file-btn" id="removeApkFile">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <button id="analyzeApkBtn" class="analyze-btn" style="display: none;">
+                    <span class="btn-text">Scan APK</span>
+                    <i class="fas fa-search btn-icon"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="results-card">
+                <div class="result-type-badge" id="resultTypeBadge">
+                    <i class="fas fa-link"></i>
+                    <span>URL Analysis</span>
+                </div>
+
+                <div class="risk-score-container">
+                    <div class="score-header">
+                        <h2>Threat Analysis Complete</h2>
+                        <div class="analyzed-item" id="analyzedItem"></div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg class="score-ring" width="200" height="200">
+                                <circle class="score-ring-background" cx="100" cy="100" r="85" />
+                                <circle class="score-ring-progress" id="scoreRingProgress" cx="100" cy="100" r="85" />
+                            </svg>
+                            <div class="score-value">
+                                <span id="riskScore" class="score-number">0</span>
+                                <span class="score-label">Risk Score</span>
+                            </div>
+                        </div>
+                        
+                        <div class="threat-level-badge" id="threatBadge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span id="threatLevel">Low Risk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="threat-details">
+                    <h3>
+                        <i class="fas fa-list-check"></i>
+                        Detection Results
+                    </h3>
+                    <div id="threatReasons" class="threat-reasons-list"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="analyzeAnotherBtn" class="secondary-btn">
+                        <i class="fas fa-redo"></i>
+                        Analyze Another
+                    </button>
+                    <button id="downloadReportBtn" class="secondary-btn">
+                        <i class="fas fa-download"></i>
+                        Download Report
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>
+                <i class="fas fa-shield-halved"></i>
+                PhishGuard Pro - Multi-Threat Intelligence Platform
+            </p>
+            <p class="footer-small">Powered by Advanced AI Security Analysis | v2.0.0</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
